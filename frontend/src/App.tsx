@@ -174,6 +174,13 @@ function App() {
             <RiskLegend />
 
             {result && (
+              <p className="muted">
+                Checkpoint center: route color.
+                Outline: arrival-time weather risk.
+              </p>
+            )}
+
+            {result && (
               <ForecastSlider
                 forecast={result.heatmap}
                 hour={forecastHour}

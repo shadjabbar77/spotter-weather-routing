@@ -235,7 +235,7 @@ export default function RouteMap({
           'circle-sort-key': ['get', 'priority'],
         },
         paint: {
-          'circle-color': ['get', 'color'],
+          'circle-color': ['get', 'route_color'],
           'circle-radius': [
             'case',
             ['get', 'selected'],
@@ -243,7 +243,7 @@ export default function RouteMap({
             4,
           ],
           'circle-stroke-width': 2,
-          'circle-stroke-color': '#ffffff',
+          'circle-stroke-color': ['get', 'color'],
           'circle-opacity': 0.95,
         },
       })
@@ -356,7 +356,7 @@ export default function RouteMap({
 
     const checkpoints: FeatureCollection<Point> = {
       type: 'FeatureCollection',
-      features: (result?.routes ?? []).flatMap(route =>
+      features: (result?.routes ?? []).flatMap((route, routeIndex) =>
         route.checkpoints.map(point => ({
           type: 'Feature',
           geometry: {
@@ -367,6 +367,8 @@ export default function RouteMap({
             route_id: route.route_id,
             index: point.index,
             color: RISK_COLORS[point.risk.overall],
+            route_color:
+              ROUTE_COLORS[routeIndex % ROUTE_COLORS.length],
             selected: route.route_id === selectedRoute,
             priority:
               route.route_id === selectedRoute ? 1 : 0,
