@@ -5,6 +5,10 @@ developed for the Spotter Full Stack Developer Assessment.
 
 **Developer:** Shad Jabbar
 
+## Live Application
+
+[Open the deployed application](https://web-production-470fdf9f.up.railway.app)
+
 ## Overview
 
 The application helps truck drivers compare alternative
@@ -21,7 +25,7 @@ option according to the assessment's ranking rules.
 - Origin and destination search
 - Departure date and time selection
 - Truck load weight input
-- Up to three distinct truck routing alternatives
+- Up to three distinct truck routing alternatives with bounded alternative generation
 - Configurable 10, 25, or 50-mile weather sampling
 - Estimated arrival time at each checkpoint
 - Wind, rain, and snowfall risk classification
@@ -30,7 +34,7 @@ option according to the assessment's ranking rules.
 - Automatic route ranking and recommendation
 - Interactive geographic route visualization
 - Clickable weather checkpoints
-- Route comparison cards
+- Interactive on-map route selection and route summaries
 - Weather corridor heatmap
 - Interactive 0–48-hour forecast slider
 - Forecast coverage indicators
@@ -249,6 +253,7 @@ docker run --rm \
   -e DJANGO_SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(64))')" \
   -e DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1 \
   -e DJANGO_SECURE_SSL_REDIRECT=false \
+  -e LIVE_TRIP_PLANNING_ENABLED=true \
   spotter-weather-routing
 ```
 
@@ -311,7 +316,7 @@ npm audit
 
 ### Verified Results
 
-- 231 automated backend tests passed.
+- 249 automated backend tests passed.
 - Zero backend test failures.
 - Django system checks passed.
 - TypeScript production compilation passed.
@@ -379,3 +384,17 @@ and demonstration purposes.
 It does not replace official weather warnings, road
 closure information, regulatory requirements, or
 professional driving judgment.
+
+## Final Release Verification
+
+- 249 automated backend tests passed.
+- Django development and production checks passed.
+- TypeScript production build and ESLint passed.
+- Production Docker preview verified.
+- All 10 manual map acceptance checks passed.
+- Route summaries displayed directly on the interactive map.
+- Bounded alternative generation preserves truck restrictions.
+- Weather request quota protection is enabled in production.
+
+See [Final Release Verification](docs/FINAL_RELEASE_VERIFICATION.md)
+for the complete verification record.

@@ -540,7 +540,11 @@ export default function RouteMap({
     : 0
 
   return (
-    <div className="route-map-wrapper">
+    <div className={
+      mapError && result && !ready
+        ? 'route-map-wrapper map-unavailable'
+        : 'route-map-wrapper'
+    }>
       <div
         ref={containerRef}
         className="route-map"
@@ -559,7 +563,7 @@ export default function RouteMap({
         </div>
       )}
 
-      {ready && result && (
+      {result && (
         <div className="map-route-key">
           {result.routes.map((route, index) => (
             <button
@@ -581,7 +585,7 @@ export default function RouteMap({
         </div>
       )}
 
-      {ready && mapSummaryRoute && (
+      {mapSummaryRoute && (
         <details
           className="map-route-summary"
           aria-label="Selected route summary"

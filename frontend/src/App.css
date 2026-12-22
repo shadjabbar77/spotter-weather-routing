@@ -799,3 +799,44 @@ th {
     overflow-y: auto;
   }
 }
+
+/* Single route comparison within the map panel */
+
+.map-trip-endpoints {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Accessible route summaries when WebGL is unavailable. */
+
+.route-map-wrapper.map-unavailable {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: auto;
+  min-height: 0;
+  padding: 12px;
+}
+
+.map-unavailable .route-map {
+  display: none;
+}
+
+.map-unavailable .map-notice,
+.map-unavailable .map-route-key,
+.map-unavailable .map-route-summary {
+  position: static;
+  inset: auto;
+  transform: none;
+}
+
+.map-unavailable .map-route-key {
+  flex-wrap: wrap;
+}
+
+.map-unavailable .map-route-summary {
+  width: 100%;
+  box-shadow: none;
+}

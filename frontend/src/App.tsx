@@ -10,9 +10,7 @@ import {
 import TripForm from './components/TripForm'
 import RouteMap from './components/RouteMap'
 import ForecastSlider from './components/ForecastSlider'
-import RouteCard from './components/RouteCard'
 import RiskLegend from './components/RiskLegend'
-import CheckpointDetails from './components/CheckpointDetails'
 
 import { planTrip, checkHealth } from './services/api'
 
@@ -87,10 +85,6 @@ function App() {
     }
   }
 
-  const activeRoute = result?.routes.find(
-    route => route.route_id === selectedRoute,
-  )
-
   return (
     <div className="app">
       <header className="app-header">
@@ -150,6 +144,14 @@ function App() {
               <h2>Route overview</h2>
             </div>
 
+            {result && (
+              <p className="map-trip-endpoints muted">
+                {result.origin.display_name}
+                {' → '}
+                {result.destination.display_name}
+              </p>
+            )}
+
             <RouteMap
               forecastHour={forecastHour}
               heatmapVisible={heatmapVisible}
@@ -193,15 +195,6 @@ function App() {
 
         {result && (
           <>
-            <section className="results-heading">
-              <h2>Route comparison</h2>
-              <p className="muted">
-                {result.origin.display_name}
-                {' → '}
-                {result.destination.display_name}
-              </p>
-            </section>
-
             {result.warnings.map((warning, index) => (
               <div
                 className="warning-message"
@@ -213,27 +206,6 @@ function App() {
               </div>
             ))}
 
-            <div className="route-grid">
-              {result.routes.map(route => (
-                <RouteCard
-                  key={route.route_id}
-                  route={route}
-                  selected={selectedRoute === route.route_id}
-                  onSelect={() => {
-                    setSelectedRoute(route.route_id)
-                    setSelectedCheckpoint(null)
-                  }}
-                />
-              ))}
-            </div>
-
-            {activeRoute && (
-              <CheckpointDetails
-                route={activeRoute}
-                selectedIndex={selectedCheckpoint}
-                onSelect={setSelectedCheckpoint}
-              />
-            )}
           </>
         )}
 
