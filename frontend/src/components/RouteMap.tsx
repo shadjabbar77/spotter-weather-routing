@@ -49,7 +49,7 @@ const MAP_STYLE =
 const ROUTE_COLORS = [
   '#2563eb',
   '#9333ea',
-  '#0891b2',
+  '#dc2626',
 ]
 
 function emptyCollection(): FeatureCollection {
