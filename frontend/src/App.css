@@ -676,3 +676,126 @@ th {
 .provider-attribution a:hover {
   text-decoration: underline;
 }
+
+/* Interactive map route summary */
+
+.map-route-summary {
+  position: absolute;
+  right: 12px;
+  bottom: 40px;
+  z-index: 3;
+  width: min(260px, calc(100% - 24px));
+  background: rgba(255, 255, 255, 0.98);
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
+  font-size: 12px;
+}
+
+.map-route-summary summary {
+  padding: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.map-route-summary summary strong {
+  font-size: 14px;
+}
+
+.map-summary-recommended {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  color: #166534;
+  background: #dcfce7;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.map-summary-content {
+  padding: 0 12px 12px;
+}
+
+.map-summary-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+.map-summary-metrics dt {
+  color: #64748b;
+  margin-bottom: 3px;
+}
+
+.map-summary-metrics dd {
+  margin: 0;
+  font-weight: 650;
+}
+
+.map-summary-wide {
+  grid-column: 1 / -1;
+}
+
+.map-summary-risks {
+  padding: 9px 0;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.map-summary-risk,
+.map-summary-average {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+}
+
+.map-summary-risk span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-summary-risk i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.map-summary-average {
+  padding-top: 10px;
+}
+
+.map-summary-eligible,
+.map-summary-ineligible {
+  margin: 8px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.map-summary-eligible {
+  color: #166534;
+}
+
+.map-summary-ineligible {
+  color: #b91c1c;
+}
+
+@media (max-width: 640px) {
+  .map-route-summary {
+    right: 8px;
+    bottom: 35px;
+    width: min(220px, calc(100% - 16px));
+    font-size: 11px;
+  }
+
+  .map-summary-content {
+    max-height: 240px;
+    overflow-y: auto;
+  }
+}

@@ -528,6 +528,17 @@ export default function RouteMap({
     selectedCheckpoint,
   ])
 
+  const mapSummaryRoute =
+    result?.routes.find(
+      route => route.route_id === selectedRoute,
+    ) ??
+    result?.routes.find(route => route.recommended) ??
+    result?.routes[0]
+
+  const mapDurationMinutes = mapSummaryRoute
+    ? Math.round(mapSummaryRoute.duration_seconds / 60)
+    : 0
+
   return (
     <div className="route-map-wrapper">
       <div
@@ -568,6 +579,94 @@ export default function RouteMap({
             </button>
           ))}
         </div>
+      )}
+
+      {ready && mapSummaryRoute && (
+        <details
+          className="map-route-summary"
+          aria-label="Selected route summary"
+          open
+        >
+          <summary>
+            <strong>
+              {mapSummaryRoute.route_id.replace(
+                'route-', 'Route ',
+              )}
+            </strong>
+
+            {mapSummaryRoute.recommended && (
+              <span className="map-summary-recommended">
+                Recommended
+              </span>
+            )}
+          </summary>
+
+          <div className="map-summary-content">
+            <dl className="map-summary-metrics">
+              <div>
+                <dt>Distance</dt>
+                <dd>
+                  {mapSummaryRoute.distance_miles.toFixed(2)} mi
+                </dd>
+              </div>
+
+              <div>
+                <dt>Travel time</dt>
+                <dd>
+                  {Math.floor(mapDurationMinutes / 60)}h{' '}
+                  {mapDurationMinutes % 60}m
+                </dd>
+              </div>
+
+              <div className="map-summary-wide">
+                <dt>Destination ETA</dt>
+                <dd>
+                  {formatDateTime(mapSummaryRoute.arrival_time)}
+                </dd>
+              </div>
+            </dl>
+
+            <div className="map-summary-risks">
+              {([
+                ['LOW', mapSummaryRoute.summary.low_miles],
+                ['MODERATE', mapSummaryRoute.summary.moderate_miles],
+                ['HIGH', mapSummaryRoute.summary.high_miles],
+                ['SEVERE', mapSummaryRoute.summary.severe_miles],
+                ['NO_TRAVEL', mapSummaryRoute.summary.no_travel_miles],
+              ] as const).map(([risk, miles]) => (
+                <div className="map-summary-risk" key={risk}>
+                  <span>
+                    <i
+                      aria-hidden="true"
+                      style={{ backgroundColor: RISK_COLORS[risk] }}
+                    />
+                    {RISK_LABELS[risk]}
+                  </span>
+                  <strong>{miles.toFixed(2)} mi</strong>
+                </div>
+              ))}
+            </div>
+
+            <div className="map-summary-average">
+              Average risk
+              <strong>
+                {mapSummaryRoute.summary.average_risk.toFixed(2)} / 4
+              </strong>
+            </div>
+
+            <p
+              className={
+                mapSummaryRoute.summary.is_travel_allowed
+                  ? 'map-summary-eligible'
+                  : 'map-summary-ineligible'
+              }
+            >
+              {mapSummaryRoute.summary.is_travel_allowed
+                ? 'Eligible under assessment rules'
+                : 'No Travel conditions detected'}
+            </p>
+          </div>
+        </details>
       )}
     </div>
   )
