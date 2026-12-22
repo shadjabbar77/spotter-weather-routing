@@ -217,6 +217,12 @@ class ValhallaClient:
                 response = client.post(
                     f"{self.base_url}/route",
                     json=payload,
+                    headers={
+                        "X-Client-Id": os.getenv(
+                            "VALHALLA_CLIENT_ID",
+                            "shadjabbar77-spotter-weather-routing",
+                        ),
+                    },
                 )
 
                 response.raise_for_status()

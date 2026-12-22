@@ -59,3 +59,25 @@ CSRF_TRUSTED_ORIGINS = [
     ).split(",")
     if origin.strip()
 ]
+
+# Conservative limits for a small assessment demo.
+REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"] = {
+    "trip_minute": os.getenv(
+        "TRIP_MINUTE_RATE", "2/min"
+    ),
+    "trip_daily": os.getenv(
+        "TRIP_DAILY_RATE", "20/day"
+    ),
+}
+
+CACHES = {
+    "default": {
+        "BACKEND": (
+            "django.core.cache.backends.locmem.LocMemCache"
+        ),
+        "LOCATION": "spotter-production-cache",
+    }
+}
+
+
+TRIP_THROTTLING_ENABLED = True

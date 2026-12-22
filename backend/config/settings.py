@@ -137,3 +137,6 @@ CORS_ALLOWED_ORIGINS = [
     ).split(",")
     if origin.strip()
 ]
+
+
+TRIP_THROTTLING_ENABLED = False

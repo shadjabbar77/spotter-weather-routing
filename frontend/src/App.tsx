@@ -241,6 +241,21 @@ function App() {
           Forecast-based assessment demo.
           Not a substitute for official road closures,
           weather warnings, or professional driving judgment.
+
+          <div className="provider-attribution">
+            Weather data: <a href="https://open-meteo.com/"
+              target="_blank" rel="noreferrer">Open-Meteo</a>
+            {' · '}
+            Routing: <a href="https://valhalla.github.io/valhalla/"
+              target="_blank" rel="noreferrer">Valhalla</a>
+            {' · '}
+            Geographic data: <a href="https://www.openstreetmap.org/copyright"
+              target="_blank" rel="noreferrer">OpenStreetMap contributors</a>
+            {' · '}
+            Basemap: <a href="https://openfreemap.org/"
+              target="_blank" rel="noreferrer">OpenFreeMap</a>
+          </div>
+
         </footer>
       </main>
     </div>

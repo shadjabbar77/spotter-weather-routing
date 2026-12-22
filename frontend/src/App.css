@@ -662,3 +662,17 @@ th {
 .forecast-panel .muted {
   font-size: 11px;
 }
+
+.provider-attribution {
+  margin-top: 10px;
+  line-height: 1.8;
+}
+
+.provider-attribution a {
+  color: #93c5fd;
+  text-decoration: none;
+}
+
+.provider-attribution a:hover {
+  text-decoration: underline;
+}

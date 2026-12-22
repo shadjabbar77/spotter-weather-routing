@@ -12,6 +12,11 @@ from rest_framework.response import Response
 
 from .serializers import TripPlanSerializer
 
+from django.conf import settings
+from rest_framework.decorators import throttle_classes
+from .throttles import TripMinuteThrottle, TripDailyThrottle
+
+
 from .services.planner import (
     TripPlanner,
     TripPlanningError,
@@ -46,6 +51,10 @@ def health(request):
 
 @api_view(["POST"])
 @permission_classes([AllowAny])
+@throttle_classes(
+    [TripMinuteThrottle, TripDailyThrottle]
+    if settings.TRIP_THROTTLING_ENABLED else []
+)
 def plan_trip(request):
 
     serializer = TripPlanSerializer(data=request.data)
