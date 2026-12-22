@@ -1,6 +1,8 @@
 """Valhalla truck routing API integration."""
 
+import logging
 import os
+from time import sleep
 from dataclasses import dataclass
 from math import isfinite
 
@@ -190,53 +192,35 @@ class ValhallaClient:
         origin: Coordinate,
         destination: Coordinate,
     ) -> list[TruckRoute]:
-
         if origin == destination:
-            raise ValueError(
-                "Origin and destination must differ."
-            )
+            raise ValueError("Origin and destination must differ.")
 
         payload = {
             "locations": [
                 {"lat": origin.lat, "lon": origin.lon},
-                {
-                    "lat": destination.lat,
-                    "lon": destination.lon,
-                },
+                {"lat": destination.lat, "lon": destination.lon},
             ],
             "costing": "truck",
             "alternates": 2,
             "units": "miles",
         }
 
-        try:
-            with httpx.Client(
-                timeout=self.timeout,
-                transport=self.transport,
-            ) as client:
-                response = client.post(
-                    f"{self.base_url}/route",
-                    json=payload,
-                    headers={
-                        "X-Client-Id": os.getenv(
-                            "VALHALLA_CLIENT_ID",
-                            "shadjabbar77-spotter-weather-routing",
-                        ),
-                    },
-                )
+        headers = {
+            "X-Client-Id": os.getenv(
+                "VALHALLA_CLIENT_ID",
+                "shadjabbar77-spotter-weather-routing",
+            ),
+        }
 
-                response.raise_for_status()
-                data = response.json()
+        routes = []
+        seen = set()
 
+        def collect_trips(data):
             trips = [data["trip"]]
-
             trips.extend(
                 item["trip"]
                 for item in data.get("alternates", [])
             )
-
-            routes = []
-            seen = set()
 
             for trip in trips:
                 route = parse_trip(
@@ -253,7 +237,59 @@ class ValhallaClient:
                 if len(routes) == 3:
                     break
 
-            return routes
+        try:
+            with httpx.Client(
+                timeout=self.timeout,
+                transport=self.transport,
+            ) as client:
+                response = client.post(
+                    f"{self.base_url}/route",
+                    json=payload,
+                    headers=headers,
+                )
+
+                response.raise_for_status()
+                collect_trips(response.json())
+
+                # Only make a bounded fallback request if
+                # fewer than three distinct routes are returned.
+                if 0 < len(routes) < 3:
+                    alternative_payload = {
+                        **payload,
+                        "costing_options": {
+                            "truck": {
+                                "use_truck_route": 0.8,
+                                "low_class_penalty": 90,
+                                "low_class_factor": 2.0,
+                            },
+                        },
+                    }
+
+                    try:
+                        sleep(1)
+
+                        response = client.post(
+                            f"{self.base_url}/route",
+                            json=alternative_payload,
+                            headers=headers,
+                            timeout=min(self.timeout, 20),
+                        )
+
+                        response.raise_for_status()
+                        collect_trips(response.json())
+
+                    except (
+                        httpx.HTTPError,
+                        KeyError,
+                        TypeError,
+                        ValueError,
+                        AttributeError,
+                    ):
+                        logging.getLogger(__name__).warning(
+                            "Optional route alternative request failed."
+                        )
+
+                return routes
 
         except (
             httpx.HTTPError,
