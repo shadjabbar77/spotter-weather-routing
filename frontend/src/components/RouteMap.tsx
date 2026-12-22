@@ -508,17 +508,41 @@ export default function RouteMap({
       content.appendChild(row)
     }
 
-    popupRef.current = new maplibregl.Popup({
+    const mapHeight = map.getContainer().clientHeight
+    const mapWidth = map.getContainer().clientWidth
+
+    // Keep popup content accessible on smaller maps.
+    content.style.maxHeight =
+      `${Math.max(64, Math.floor(mapHeight * 0.55))}px`
+
+    content.style.overflowY = 'auto'
+
+    const popup = new maplibregl.Popup({
+      anchor: 'bottom',
       offset: 15,
       closeOnClick: false,
-      maxWidth: '300px',
+      className: 'checkpoint-map-popup',
+      maxWidth:
+        `${Math.max(100, Math.min(300, mapWidth - 32))}px`,
     })
       .setLngLat([point.lon, point.lat])
       .setDOMContent(content)
       .addTo(map)
 
+    popupRef.current = popup
+
+    // Leave sufficient space above the selected checkpoint
+    // for the measured popup height.
+    const popupHeight = popup.getElement().offsetHeight
+
+    const verticalOffset = Math.min(
+      Math.max(0, popupHeight + 31 - mapHeight / 2),
+      Math.max(0, mapHeight / 2 - 24),
+    )
+
     map.easeTo({
       center: [point.lon, point.lat],
+      offset: [0, verticalOffset],
       duration: 400,
     })
   }, [

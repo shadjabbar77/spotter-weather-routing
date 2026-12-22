@@ -840,3 +840,20 @@ th {
   width: 100%;
   box-shadow: none;
 }
+
+/* Keep checkpoint popups within the map viewport. */
+
+.checkpoint-map-popup .checkpoint-popup {
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+
+.checkpoint-map-popup .popup-detail {
+  gap: 10px;
+}
+
+.checkpoint-map-popup .popup-detail strong {
+  text-align: right;
+}
