@@ -584,3 +584,81 @@ th {
     min-height: 380px;
   }
 }
+
+/* Weather forecast controls */
+
+.forecast-panel {
+  margin-top: 20px;
+  padding: 18px;
+  background: #0e1726;
+  border: 1px solid #334155;
+  border-radius: 10px;
+}
+
+.forecast-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.forecast-heading .section-heading {
+  margin: 0;
+}
+
+.heatmap-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid #475569;
+  border-radius: 7px;
+  color: #cbd5e1;
+  background: #1e293b;
+  font-size: 12px;
+}
+
+.heatmap-toggle[aria-pressed="true"] {
+  background: #1e3a5f;
+  border-color: #60a5fa;
+  color: #bfdbfe;
+}
+
+.forecast-time {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.forecast-time strong {
+  color: #93c5fd;
+  font-size: 22px;
+}
+
+.forecast-time span {
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.forecast-range {
+  width: 100%;
+  margin: 18px 0 8px;
+  accent-color: #60a5fa;
+  cursor: pointer;
+}
+
+.forecast-ticks {
+  display: flex;
+  justify-content: space-between;
+  color: #94a3b8;
+  font-size: 11px;
+  margin-bottom: 15px;
+}
+
+.forecast-panel .muted {
+  font-size: 11px;
+}

@@ -9,6 +9,7 @@ import {
 
 import TripForm from './components/TripForm'
 import RouteMap from './components/RouteMap'
+import ForecastSlider from './components/ForecastSlider'
 import RouteCard from './components/RouteCard'
 import RiskLegend from './components/RiskLegend'
 import CheckpointDetails from './components/CheckpointDetails'
@@ -27,6 +28,12 @@ function App() {
     useState<TripResponse | null>(null)
 
   const [loading, setLoading] = useState(false)
+
+  const [forecastHour, setForecastHour] = useState(0)
+
+  const [heatmapVisible, setHeatmapVisible] =
+    useState(true)
+
   const [error, setError] = useState('')
 
   const [online, setOnline] =
@@ -54,6 +61,7 @@ function App() {
     setLoading(true)
     setError('')
     setResult(null)
+    setForecastHour(0)
     setSelectedRoute(null)
     setSelectedCheckpoint(null)
 
@@ -143,6 +151,8 @@ function App() {
             </div>
 
             <RouteMap
+              forecastHour={forecastHour}
+              heatmapVisible={heatmapVisible}
               result={result}
               selectedRoute={selectedRoute}
               selectedCheckpoint={selectedCheckpoint}
@@ -160,6 +170,17 @@ function App() {
             )}
 
             <RiskLegend />
+
+            {result && (
+              <ForecastSlider
+                forecast={result.heatmap}
+                hour={forecastHour}
+                visible={heatmapVisible}
+                onHourChange={setForecastHour}
+                onVisibilityChange={setHeatmapVisible}
+              />
+            )}
+
           </section>
         </div>
 

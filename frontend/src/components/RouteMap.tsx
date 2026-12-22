@@ -20,7 +20,19 @@ import {
 
 import 'maplibre-gl/dist/maplibre-gl.css'
 
+import { buildHeatmapData } from '../utils/heatmap'
+
+const HEATMAP_LEVELS = [
+  'LOW',
+  'MODERATE',
+  'HIGH',
+  'SEVERE',
+  'NO_TRAVEL',
+] as const
+
 interface Props {
+  forecastHour: number
+  heatmapVisible: boolean
   result: TripResponse | null
   selectedRoute: string | null
   selectedCheckpoint: number | null
@@ -48,6 +60,8 @@ function emptyCollection(): FeatureCollection {
 }
 
 export default function RouteMap({
+  forecastHour,
+  heatmapVisible,
   result,
   selectedRoute,
   selectedCheckpoint,
@@ -135,6 +149,42 @@ export default function RouteMap({
         type: 'geojson',
         data: emptyCollection(),
       })
+
+      map.addSource('weather-heatmap', {
+        type: 'geojson',
+        data: emptyCollection(),
+      })
+
+      for (const risk of HEATMAP_LEVELS) {
+        map.addLayer({
+          id: `weather-${risk.toLowerCase()}`,
+          type: 'heatmap',
+          source: 'weather-heatmap',
+          filter: ['==', ['get', 'risk'], risk],
+          paint: {
+            'heatmap-weight': 1,
+            'heatmap-intensity': 0.8,
+            'heatmap-radius': [
+              'interpolate',
+              ['linear'],
+              ['zoom'],
+              3, 18,
+              6, 35,
+              9, 55,
+              12, 75,
+            ],
+            'heatmap-opacity': 0.65,
+            'heatmap-color': [
+              'interpolate',
+              ['linear'],
+              ['heatmap-density'],
+              0, 'rgba(0,0,0,0)',
+              0.15, RISK_COLORS[risk],
+              1, RISK_COLORS[risk],
+            ],
+          },
+        })
+      }
 
       map.addLayer({
         id: 'route-outline',
@@ -344,6 +394,34 @@ export default function RouteMap({
     selectedRoute,
     selectedCheckpoint,
   ])
+
+  // Update forecast data without recreating the map
+  // or requesting additional weather forecasts.
+  useEffect(() => {
+    const map = mapRef.current
+
+    if (!map || !ready) return
+
+    const weatherSource = map.getSource(
+      'weather-heatmap',
+    ) as GeoJSONSource | undefined
+
+    weatherSource?.setData(
+      buildHeatmapData(result?.heatmap, forecastHour),
+    )
+
+    for (const risk of HEATMAP_LEVELS) {
+      const layer = `weather-${risk.toLowerCase()}`
+
+      if (map.getLayer(layer)) {
+        map.setLayoutProperty(
+          layer,
+          'visibility',
+          heatmapVisible ? 'visible' : 'none',
+        )
+      }
+    }
+  }, [ready, result, forecastHour, heatmapVisible])
 
   // Fit all route geometries when a new trip arrives.
   useEffect(() => {
