@@ -90,3 +90,6 @@ LIVE_TRIP_PLANNING_ENABLED = (
 # Allow internal HTTP health checks.
 # Public application traffic still redirects to HTTPS.
 SECURE_REDIRECT_EXEMPT = [r"^api/health/$"]
+
+# Limit live forecast consumption.
+WEATHER_QUOTA_ENABLED = True

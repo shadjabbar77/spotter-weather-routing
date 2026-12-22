@@ -334,3 +334,50 @@ def test_non_utc_response():
     with pytest.raises(ValueError):
 
         parse_forecast(POINT, payload)
+
+
+def test_weather_client_reserves_unique_locations(
+    settings, monkeypatch
+):
+    from routing.services.weather_quota import WeatherQuota
+    from routing.services import weather
+
+    settings.WEATHER_QUOTA_ENABLED = True
+
+    quota = WeatherQuota(limits=((60, 1),))
+
+    monkeypatch.setattr(weather, "weather_quota", quota)
+
+    client = make_client(make_payload())
+
+    result = client.get_forecasts([POINT, POINT])
+
+    assert len(result) == 1
+    assert len(quota.events) == 1
+    assert quota.events[0][1] == 1
+
+
+def test_weather_quota_blocks_external_requests(
+    settings, monkeypatch
+):
+    from routing.services.weather_quota import (
+        WeatherQuota,
+        WeatherQuotaExceeded,
+    )
+    from routing.services import weather
+
+    settings.WEATHER_QUOTA_ENABLED = True
+
+    quota = WeatherQuota(limits=((60, 1),))
+
+    monkeypatch.setattr(weather, "weather_quota", quota)
+
+    def handler(request):
+        pytest.fail("External request must not be made.")
+
+    client = OpenMeteoClient(
+        transport=httpx.MockTransport(handler)
+    )
+
+    with pytest.raises(WeatherQuotaExceeded):
+        client.get_forecasts([POINT, SECOND])

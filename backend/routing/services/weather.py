@@ -9,6 +9,8 @@ from math import isfinite
 import httpx
 
 from .valhalla import Coordinate
+from .weather_quota import weather_quota
+from django.conf import settings
 
 
 class WeatherProviderError(Exception):
@@ -243,6 +245,9 @@ class OpenMeteoClient:
 
         if not unique:
             return {}
+
+        if getattr(settings, "WEATHER_QUOTA_ENABLED", False):
+            weather_quota.reserve(len(unique))
 
         forecasts = {}
 

@@ -32,6 +32,9 @@ from .services.weather import (
 )
 
 
+from .services.weather_quota import WeatherQuotaExceeded
+
+
 logger = logging.getLogger(__name__)
 
 # Reuse the geocoder instance so cached lookups
@@ -104,6 +107,16 @@ def plan_trip(request):
                 "message": str(exc),
             },
             status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    except WeatherQuotaExceeded as exc:
+
+        return Response(
+            {
+                "code": "WEATHER_QUOTA_EXCEEDED",
+                "message": str(exc),
+            },
+            status=status.HTTP_429_TOO_MANY_REQUESTS,
         )
 
     except WeatherUnavailableError:
