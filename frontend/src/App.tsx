@@ -5,10 +5,10 @@ import {
   Map,
   CloudSun,
   AlertTriangle,
-  LoaderCircle,
 } from 'lucide-react'
 
 import TripForm from './components/TripForm'
+import RouteMap from './components/RouteMap'
 import RouteCard from './components/RouteCard'
 import RiskLegend from './components/RiskLegend'
 import CheckpointDetails from './components/CheckpointDetails'
@@ -142,32 +142,22 @@ function App() {
               <h2>Route overview</h2>
             </div>
 
-            <div className="map-placeholder">
-              {loading ? (
-                <>
-                  <LoaderCircle size={40} className="spin" />
-                  <h3>Analyzing truck routes</h3>
-                  <p>
-                    Retrieving routes and weather forecasts.
-                  </p>
-                </>
-              ) : (
-                <>
-                  <Map size={48} />
-                  <h3>
-                    {result
-                      ? `${result.route_count} routes evaluated`
-                      : 'Plan your journey'}
-                  </h3>
+            <RouteMap
+              result={result}
+              selectedRoute={selectedRoute}
+              selectedCheckpoint={selectedCheckpoint}
+              onRouteSelect={routeId => {
+                setSelectedRoute(routeId)
+                setSelectedCheckpoint(null)
+              }}
+              onCheckpointSelect={setSelectedCheckpoint}
+            />
 
-                  <p>
-                    {result
-                      ? 'Interactive map integration is pending.'
-                      : 'Enter your trip details to compare routes.'}
-                  </p>
-                </>
-              )}
-            </div>
+            {loading && (
+              <p className="map-loading" role="status">
+                Retrieving routes and weather forecasts...
+              </p>
+            )}
 
             <RiskLegend />
           </section>

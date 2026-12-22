@@ -458,3 +458,129 @@ th {
     transition-duration: .01ms !important;
   }
 }
+
+/* Interactive route map */
+
+.route-map-wrapper {
+  position: relative;
+  flex: 1;
+  min-height: 460px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #0d1726;
+  border: 1px solid #334155;
+}
+
+.route-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.map-notice {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 60px;
+  background: #131e2e;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+  z-index: 2;
+}
+
+.map-error {
+  color: #fca5a5;
+  border-color: #ef4444;
+}
+
+.map-route-key {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, .94);
+  box-shadow: 0 3px 15px #0003;
+}
+
+.map-route-key button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #e2e8f0;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.map-route-key button[aria-pressed="true"] {
+  background: #334155;
+  border-color: #60a5fa;
+}
+
+.map-route-key i {
+  width: 20px;
+  height: 4px;
+  border-radius: 3px;
+}
+
+.map-loading {
+  color: #93c5fd;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.maplibregl-popup-content {
+  background: #131e2e;
+  color: #e2e8f0;
+  border: 1px solid #475569;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.maplibregl-popup-close-button {
+  color: #e2e8f0;
+  font-size: 20px;
+}
+
+.checkpoint-popup {
+  min-width: 210px;
+}
+
+.checkpoint-popup h3 {
+  font-size: 14px;
+  margin-bottom: 12px;
+  padding-right: 12px;
+}
+
+.popup-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 6px 0;
+  font-size: 12px;
+}
+
+.popup-detail span {
+  color: #94a3b8;
+}
+
+.maplibregl-ctrl-attrib {
+  color-scheme: light;
+}
+
+@media (max-width: 720px) {
+  .route-map-wrapper {
+    min-height: 380px;
+  }
+}
