@@ -81,7 +81,12 @@ CACHES = {
 
 
 TRIP_THROTTLING_ENABLED = True
-\n\nLIVE_TRIP_PLANNING_ENABLED = (\n    os.getenv("LIVE_TRIP_PLANNING_ENABLED", "false").lower()\n    == "true"\n)\n
+
+LIVE_TRIP_PLANNING_ENABLED = (
+    os.getenv("LIVE_TRIP_PLANNING_ENABLED", "false").lower()
+    == "true"
+)
+
 # Allow internal HTTP health checks.
 # Public application traffic still redirects to HTTPS.
 SECURE_REDIRECT_EXEMPT = [r"^api/health/$"]
