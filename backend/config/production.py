@@ -1,0 +1,61 @@
+"""Production settings for the hosted assessment application."""
+
+from .settings import *
+
+DEBUG = False
+
+SECURE_PROXY_SSL_HEADER = (
+    "HTTP_X_FORWARDED_PROTO",
+    "https",
+)
+
+SECURE_SSL_REDIRECT = (
+    os.getenv("DJANGO_SECURE_SSL_REDIRECT", "true").lower()
+    == "true"
+)
+
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
+
+SECURE_CONTENT_TYPE_NOSNIFF = True
+
+X_FRAME_OPTIONS = "DENY"
+
+SECURE_HSTS_SECONDS = 3600
+SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+SECURE_HSTS_PRELOAD = False
+
+MIDDLEWARE = list(MIDDLEWARE)
+
+MIDDLEWARE.insert(
+    MIDDLEWARE.index(
+        "django.middleware.security.SecurityMiddleware"
+    ) + 1,
+    "whitenoise.middleware.WhiteNoiseMiddleware",
+)
+
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+WHITENOISE_ROOT = BASE_DIR.parent / "frontend" / "dist"
+
+WHITENOISE_MAX_AGE = 3600
+
+DATA_UPLOAD_MAX_MEMORY_SIZE = 65536
+
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [],
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.AllowAny",
+    ],
+    "DEFAULT_RENDERER_CLASSES": [
+        "rest_framework.renderers.JSONRenderer",
+    ],
+}
+
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "DJANGO_CSRF_TRUSTED_ORIGINS", ""
+    ).split(",")
+    if origin.strip()
+]

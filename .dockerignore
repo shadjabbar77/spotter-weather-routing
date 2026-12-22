@@ -1,0 +1,14 @@
+.git
+.venv
+**/node_modules
+**/dist
+**/__pycache__
+**/.pytest_cache
+**/*.pyc
+**/*.sqlite3
+**/.env
+**/.env.*
+**/.DS_Store
+**/*.log
+.vscode
+.idea
