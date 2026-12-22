@@ -170,3 +170,20 @@ def test_invalid_http_method(client):
     response = client.get("/api/trips/plan/")
 
     assert response.status_code == 405
+
+
+def test_live_trip_planning_disabled(client, payload, settings):
+
+    settings.LIVE_TRIP_PLANNING_ENABLED = False
+
+    with patch("routing.views.planner.plan") as planner:
+
+        response = client.post(
+            "/api/trips/plan/",
+            payload,
+            format="json",
+        )
+
+        assert response.status_code == 503
+
+        planner.assert_not_called()

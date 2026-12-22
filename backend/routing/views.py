@@ -56,6 +56,15 @@ def health(request):
     if settings.TRIP_THROTTLING_ENABLED else []
 )
 def plan_trip(request):
+    if not getattr(settings, "LIVE_TRIP_PLANNING_ENABLED", True):
+
+        return Response(
+            {
+                "error": "Live trip planning is temporarily unavailable."
+            },
+            status=503,
+        )
+
 
     serializer = TripPlanSerializer(data=request.data)
 
